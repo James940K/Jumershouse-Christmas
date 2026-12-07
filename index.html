@@ -425,10 +425,10 @@ function addCart(buy){
  l?l.qty+=sel.qty:cart.push({k,id:sel.id,color:sel.color,size:sel.size,qty:sel.qty});
  saveCart();closeSheets();toast('ເພີ່ມໃສ່ກະຕ່າແລ້ວ ✓');buy?openSheet('checkout'):0}
 function saveCart(){localStorage.setItem('jh_cart',JSON.stringify(cart));drawCart()}
-const sum=()=>cart.reduce((t,l)=>t+eff(P.find(p=>p.id===l.id))*l.qty,0);
+const sum=()=>cart.reduce((t,l)=>{const p=P.find(x=>x.id===l.id);return t+(p?eff(p)*l.qty:0)},0);
 function drawCart(){
  const n=cart.reduce((t,l)=>t+l.qty,0),c=$('cartCount');c.textContent=n;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
- $('cartList').innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);return `<div class="line"><div class="ph" style="${bgFor(p,l.color)}">${imgFor(p,l.color)?'':p.emoji||'✱'}</div><div style="flex:1"><b>${p.name}</b><div class="kip">${l.color} · ${l.size}</div><div class="price">฿${fmt(eff(p))}</div></div><div class="qty"><button onclick="qty(${i},-1)">−</button> ${l.qty} <button onclick="qty(${i},1)">+</button></div></div>`}).join('')||'<p style="padding:20px 0;color:var(--mute)">ກະຕ່າຍັງຫວ່າງ. ເລືອກສິນຄ້າທີ່ທ່ານມັກໄດ້ເລີຍ.</p>';
+ $('cartList').innerHTML=cart.map((l,i)=>{const p=P.find(x=>x.id===l.id);if(!p)return '';return `<div class="line"><div class="ph" style="${bgFor(p,l.color)}">${imgFor(p,l.color)?'':p.emoji||'✱'}</div><div style="flex:1"><b>${p.name}</b><div class="kip">${l.color} · ${l.size}</div><div class="price">฿${fmt(eff(p))}</div></div><div class="qty"><button onclick="qty(${i},-1)">−</button> ${l.qty} <button onclick="qty(${i},1)">+</button></div></div>`}).join('')||'<p style="padding:20px 0;color:var(--mute)">ກະຕ່າຍັງຫວ່າງ. ເລືອກສິນຄ້າທີ່ທ່ານມັກໄດ້ເລີຍ.</p>';
  $('cartTotal').textContent='฿'+fmt(sum());drawPay()}
 function qty(i,d){const l=cart[i],p=P.find(x=>x.id===l.id),v=VAR(p),lim=vq(p,l.color,l.size);if(d>0&&cart.filter(x=>x.id===l.id&&(!v||(x.color===l.color&&x.size===l.size))).reduce((t,x)=>t+x.qty,0)>=lim){toast(`ເຫຼືອ ${lim} ຊິ້ນເທົ່ານັ້ນ`);return}l.qty+=d;if(l.qty<1)cart.splice(i,1);saveCart()}
 let coupon=null;
@@ -455,7 +455,7 @@ async function submitOrder(){
  if(!name||!phone||!addr)return toast('ກະລຸນາໃສ່ຂໍ້ມູນໃຫ້ຄົບ');
  if(!slip)return toast('ຕ້ອງແນບສະລິບກ່ອນສົ່ງອໍເດີ');
  const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(6));return 'JH-'+[...b].map(x=>a[x%32]).join('')};
- const order={code:genCode(),name,phone,address:addr,carrier,currency:cur,rate:CFG.RATE,total:finalTotal(),coupon_code:coupon&&discount()>0?coupon.code:null,discount:discount(),status:'pending',items:cart.map(l=>({...l,name:P.find(p=>p.id===l.id).name})),created_at:new Date().toISOString()};
+ const order={code:genCode(),name,phone,address:addr,carrier,currency:cur,rate:CFG.RATE,total:finalTotal(),coupon_code:coupon&&discount()>0?coupon.code:null,discount:discount(),status:'pending',items:cart.map(l=>({...l,name:(P.find(p=>p.id===l.id)||{}).name||''})),created_at:new Date().toISOString()};
  try{
   if(CFG.SB_URL){
    const path=`${Date.now()}-${slip.name}`;
@@ -486,10 +486,10 @@ if(CFG.SB_URL)sb('/rest/v1/settings?key=eq.shop').then(r=>r.json()).then(d=>{con
  if(v.rate)CFG.RATE=+v.rate;if(v.cats&&v.cats.length)CATS.splice(2,CATS.length,...v.cats);if(v.carriers&&v.carriers.length){CFG.CARRIERS=v.carriers;carrier=v.carriers[0];drawCarriers()}
  CFG.QR={KIP:v.kip_qr||'',THB:v.thb_qr||''};CFG.ACCT={KIP:v.kip_account||CFG.ACCT.KIP,THB:v.thb_account||CFG.ACCT.THB};
  $('rt').textContent=CFG.RATE;render();drawCart()}).catch(()=>{});
-function loadProducts(){if(CFG.SB_URL)sb('/rest/v1/products?visible=eq.true&order=id.desc').then(r=>r.json()).then(d=>{if(d.length){P=d.map(p=>({...p,sale:p.sale_price,isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));render();drawCart()}}).catch(()=>{}).finally(()=>setTimeout(hideSplash,400))}
+function loadProducts(){if(CFG.SB_URL)sb('/rest/v1/products?visible=eq.true&order=id.desc').then(r=>r.json()).then(d=>{if(d.length){P=d.map(p=>({...p,sale:p.sale_price,isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));cart=cart.filter(l=>P.some(x=>x.id===l.id));render();saveCart()}}).catch(()=>{}).finally(()=>setTimeout(hideSplash,400))}
 loadProducts();
 const h=$('house');addEventListener('pointermove',e=>{if(innerWidth<760)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*10;h.style.transform=`rotate(${x/3}deg) translate(${x}px,${y}px)`});
-render();drawCart();
+try{render();drawCart()}catch(e){console.error(e)}
 /* ===== Christmas decor: countdown + snow (ແຕ່ງໜ້າເວັບເທົ່ານັ້ນ ບໍ່ກະທົບລະບົບຮ້ານ) ===== */
 try{(function(){
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -520,7 +520,7 @@ try{(function(){
  }
 })();}catch(e){}
 /* ປິດ splash ເມື່ອສິນຄ້າໂຫຼດແລ້ວ ຫຼື ຢ່າງຊ້າ 3 ວິ — ບໍ່ລໍຖ້າຮູບ/ຟອນທັງໝົດ (ກັນຄ້າງໜ້າໂຫຼດ) */
-let splashDone=false;function hideSplash(){if(splashDone)return;splashDone=true;$("splash").classList.add("off")}
+var splashDone=false;function hideSplash(){if(splashDone)return;splashDone=true;$("splash").classList.add("off")}
 setTimeout(hideSplash,3000);
 if(!CFG.SB_URL)addEventListener("DOMContentLoaded",()=>setTimeout(hideSplash,900));
 </script>
