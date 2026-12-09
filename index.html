@@ -461,13 +461,19 @@ function loadEmv(k){const u=CFG.QR[k],e=EMV[k];if(!u||e.u===u||typeof jsQR==='un
   if(r&&emvOk(r.data)){e.p=r.data;if(CFG.QR[k]===u)drawPay()}}catch(err){}};
  im.src=u}
 function toggleQr(){qrStatic=!qrStatic;drawPay()}
+/* BCEL One ຍັງບໍ່ອ່ານຍອດຈາກ QR ທີ່ເຮົາສ້າງເອງ → ປິດໄວ້ກ່ອນ. ເປີດ (true) ໄດ້ເມື່ອມີ QR ຈາກ merchant API ຂອງທະນາຄານ */
+let DYN_QR=false;
+function payAmt(){const t=finalTotal();return cur==='KIP'?String(Math.round(t*CFG.RATE)):t.toFixed(2)}
+function copyAmt(){const v=payAmt(),ok=()=>toast('ສຳເນົາຍອດ '+v+' ແລ້ວ ✓ ວາງໃນແອັບທະນາຄານ'),fb=()=>{const x=document.createElement('textarea');x.value=v;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){toast('ສຳເນົາບໍ່ໄດ້ ກະລຸນາພິມຍອດເອງ')}x.remove()};
+ try{navigator.clipboard.writeText(v).then(ok,fb)}catch(e){fb()}}
 function drawQR(t){const q=CFG.QR[cur],box=$('qr'),note=$('qrNote');
  if(!q){box.className='qr';box.innerHTML='ໃສ່ຮູບ QR ຮ້ານ<br>(ແກ້ໃນ CONFIG)';note.innerHTML='';return}
- loadEmv(cur);let dyn=null;const e=EMV[cur];
- if(e.p&&!qrStatic&&t>0&&typeof qrcode!=='undefined'){try{const s=emvWithAmount(e.p,cur,cur==='KIP'?String(Math.round(t*CFG.RATE)):t.toFixed(2));if(s)dyn=qrDataUri(s)}catch(err){}}
+ let dyn=null;const e=EMV[cur];
+ if(DYN_QR){loadEmv(cur);if(e.p&&!qrStatic&&t>0&&typeof qrcode!=='undefined'){try{const s=emvWithAmount(e.p,cur,payAmt());if(s)dyn=qrDataUri(s)}catch(err){}}}
  box.className='qr has';box.innerHTML=`<img src="${dyn||q}" alt="QR">`;
+ const cp=t>0?`<br><button class="opt" style="margin-top:6px" onclick="copyAmt()">📋 ສຳເນົາຍອດ ${fmt(cur==='KIP'?t*CFG.RATE:t)}</button>`:'';
  note.innerHTML=dyn?`QR ນີ້ໃສ່ຍອດເງິນໃຫ້ແລ້ວ · ກວດຍອດໃນແອັບກ່ອນໂອນ<br><a href="#" onclick="toggleQr();return false" style="color:inherit;text-decoration:underline">ສະແກນບໍ່ໄດ້? ໃຊ້ QR ແບບເດີມ</a>`
-  :(qrStatic&&e.p?`ໃຊ້ QR ແບບເດີມ: ໃສ່ຍອດເອງຕາມຍອດຊຳລະດ້ານລຸ່ມ<br><a href="#" onclick="toggleQr();return false" style="color:inherit;text-decoration:underline">ກັບໄປໃຊ້ QR ທີ່ມີຍອດ</a>`:'ໂອນຕາມຍອດຊຳລະດ້ານລຸ່ມ')}
+  :`ສະແກນ QR ແລ້ວໃສ່ຍອດຕາມຍອດຊຳລະດ້ານລຸ່ມ${cp}`}
 function drawPay(){const t=finalTotal(),dsc=discount();
  $('sumBox').innerHTML=`ລວມສິນຄ້າ ฿${fmt(sum())}`+(dsc?` · ສ່ວນຫຼຸດ −฿${fmt(dsc)}`:'');
  if(coupon)$('cpMsg').textContent=dsc>0?`ໃຊ້ໂຄ້ດ ${coupon.code} ແລ້ວ ✓ ຫຼຸດ ฿${fmt(dsc)} (ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ)`:'ໂຄ້ດນີ້ໃຊ້ໄດ້ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ ແຕ່ໃນກະຕ່າບໍ່ມີສິນຄ້າທີ່ເຂົ້າເງື່ອນໄຂ';
