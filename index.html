@@ -1483,8 +1483,10 @@ if(CFG.SB_URL)sbR('/rest/v1/settings?key=eq.shop').then(r=>r.json()).then(d=>{co
  if(v.rate)CFG.RATE=+v.rate;if(v.cats&&v.cats.length)CATS.splice(2,CATS.length,...v.cats);if(v.carriers&&v.carriers.length){CFG.CARRIERS=v.carriers;carrier=v.carriers[0];drawCarriers()}
  CFG.QR={KIP:v.kip_qr||'',THB:v.thb_qr||''};if(v.kip_emv&&emvOk(v.kip_emv))CFG.EMV.KIP=v.kip_emv;if(v.thb_emv&&emvOk(v.thb_emv))CFG.EMV.THB=v.thb_emv;CFG.ACCT={KIP:v.kip_account||CFG.ACCT.KIP,THB:v.thb_account||CFG.ACCT.THB};
  $('rt').textContent=CFG.RATE;render();drawCart()}).catch(()=>{});
+const splashT0=Date.now();let splashHid=false;
+function splashDone(){if(splashHid)return;splashHid=true;setTimeout(()=>{const x=$('splash');if(x)x.classList.add('off')},Math.max(0,900-(Date.now()-splashT0)))}
 let lpTry=0;
-function loadProducts(){if(CFG.SB_URL)sbR('/rest/v1/products?visible=eq.true&order=id.desc').then(r=>r.json()).then(d=>{if(d.length){P=d.map(p=>({...p,sale:p.sale_price,isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));render();drawCart()}}).catch(()=>{if(lpTry++<2)setTimeout(loadProducts,3000)})}
+function loadProducts(){if(!CFG.SB_URL)splashDone();if(CFG.SB_URL)sbR('/rest/v1/products?visible=eq.true&order=id.desc').then(r=>r.json()).then(d=>{if(d.length){P=d.map(p=>({...p,sale:p.sale_price,isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));render();drawCart()}splashDone()}).catch(()=>{splashDone();if(lpTry++<2)setTimeout(loadProducts,3000)})}
 loadProducts();
 const h=$('house');addEventListener('pointermove',e=>{if(innerWidth<760)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*10;h.style.transform=`rotate(${x/3}deg) translate(${x}px,${y}px)`});
 render();drawCart();
@@ -1517,7 +1519,7 @@ render();drawCart();
    requestAnimationFrame(loop)})();
  }
 })();
-addEventListener("load",()=>setTimeout(()=>$("splash").classList.add("off"),900));
+/* ປິດ splash ເມື່ອໂຫຼດສິນຄ້າແລ້ວ (splashDone) ບໍ່ລໍຮູບ/ຟອນ; ມີຕົວກັນຄ້າງ 4 ວິ ຢູ່ເທິງສຸດ */
 </script>
 </body>
 </html>
