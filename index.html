@@ -263,7 +263,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 
   <section class="perks" aria-label="ຈຸດເດັ່ນຂອງຮ້ານ">
     <div><i>✨</i><span><b>ສະຕ໊ອກໃໝ່ທຸກອາທິດ</b><small>ເສື້ອຜ້າ ແລະ ຂອງໃຊ້ຕາມເທຣນ</small></span></div>
-    <div><i>💳</i><span><b>ສັ່ງງ່າຍ ໂອນງ່າຍ</b><small>ຊຳລະຜ່ານ QR · KIP ຫຼື BAHT</small></span></div>
+    <div><i>💳</i><span><b>ສັ່ງງ່າຍ ໂອນງ່າຍ</b><small>ຊຳລະຜ່ານ QR · ກີບ (KIP)</small></span></div>
     <div><i>📦</i><span><b>ຕິດຕາມອໍເດີໄດ້</b><small>ເບິ່ງສະຖານະໄດ້ທຸກຂັ້ນຕອນ</small></span></div>
     <div><i>💬</i><span><b>ແຊັດ Admin</b><small>ຜ່ານ WhatsApp ໄດ້ເລີຍ</small></span></div>
   </section>
@@ -277,11 +277,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 
   <section id="sale" class="sale-band"><h2><span class="star">❄</span> ສິນຄ້າຫຼຸດລາຄາ</h2><p class="lead">🎄 ໂປຣໂມຊັນຄຣິສມາດ</p><div class="grid" id="saleGrid"></div></section>
 
-  <section class="rate">
-    <b>ອັດຕາແລກປ່ຽນ 1 BAHT = <span id="rt">700</span> KIP</b>
-    <div class="row"><input id="cv" type="number" inputmode="decimal" placeholder="ຈຳນວນ BAHT" oninput="conv()"><span>⇄</span><input id="cvo" readonly placeholder="KIP"></div>
-  </section>
-</main>
+  </main>
 
 <footer><div class="wrap">
   <img class="fl" data-l alt="Jumers House" style="height:120px;width:auto;display:block;margin-bottom:6px">
@@ -303,7 +299,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
 <div class="sheet" id="s-cart" onclick="if(event.target===this)closeSheets()"><div class="panel">
   <h3>ກະຕ່າຂອງຂ້ອຍ <button class="x" onclick="closeSheets()" aria-label="ປິດ">✕</button></h3>
   <div id="cartList"></div>
-  <div class="total"><span>ຍອດລວມ</span><span id="cartTotal">฿0</span></div>
+  <div class="total"><span>ຍອດລວມ</span><span id="cartTotal">0 KIP</span></div>
   <button class="btn" style="width:100%" onclick="openSheet('checkout')">ໄປຊຳລະເງິນ</button>
 </div></div>
 
@@ -318,7 +314,7 @@ label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
   <div class="search"><input id="f-coupon" placeholder="ໃສ່ໂຄ້ດ" autocapitalize="characters" autocomplete="off"><button class="btn" style="flex:none" onclick="applyCoupon()">ໃຊ້ໂຄ້ດ</button></div>
   <div id="cpMsg" class="kip"></div>
   <label>ວິທີຊຳລະເງິນ</label>
-  <div class="opts"><button class="opt on" data-cur="KIP" onclick="setCur(this)">QR · KIP</button><button class="opt" data-cur="THB" onclick="setCur(this)">QR · BAHT</button></div>
+  <p class="kip" style="margin:0 0 6px">ຊຳລະດ້ວຍ QR · ກີບ (KIP)</p>
   <div class="qr" id="qr">ໃສ່ຮູບ QR ຮ້ານ<br>(ແກ້ໃນ CONFIG)</div>
   <p id="qrNote" class="kip" style="text-align:center"></p>
   <p id="acct" class="kip" style="text-align:center;white-space:pre-line"></p>
@@ -1307,11 +1303,11 @@ document.querySelectorAll("img[data-l]").forEach(i=>i.src=document.querySelector
 /* ===== CONFIG: ແກ້ບ່ອນນີ້ ===== */
 const CFG={
   SB_URL:'https://iealclxrqnidmcopuqca.supabase.co', SB_KEY:'sb_publishable_paLw9Ap8S-7-cprhTbHCXg_PmZM5OW5',            // Supabase URL ແລະ anon key (ຖ້າວ່າງ = ໂໝດທົດລອງ)
-  RATE:700,                        // 1 BAHT = 700 KIP
+  RATE:700,                        // ໃຊ້ແປງລາຄາ/ຍອດເກົ່າທີ່ເປັນ BAHT ເປັນ KIP ເທົ່ານັ້ນ (1 BAHT = 700 KIP)
   CARRIERS:['ຮຸ່ງອາລຸນ','ອານຸສິດ','ມີໄຊ'],
-  QR:{KIP:'',THB:''},              // ໃສ່ path ຮູບ QR ເຊັ່ນ 'qr-kip.jpeg'
-  EMV:{KIP:'00020101021115302031041800520446MCH1950563C2D638570016A00526628466257701082771041802030020314mch1950563C2D65204569153034185802LA5922ANOUSONE LINTHAVONG MR6002XA6212020893344940630400DC',THB:''},  // ຂໍ້ມູນໃນ QR ຮ້ານ OnePay (ຖອດຈາກ My QR) ໃຊ້ສ້າງ QR ທີ່ມີຍອດ. ປ່ອຍວ່າງ = ໃຊ້ຮູບ QR ເດີມ
-  ACCT:{KIP:'ເລກບັນຊີ KIP: ໃສ່ເລກບັນຊີຂອງທ່ານ',THB:'ເລກບັນຊີ BAHT: ໃສ່ເລກບັນຊີຂອງທ່ານ'},
+  QR:{KIP:''},              // ໃສ່ path ຮູບ QR ເຊັ່ນ 'qr-kip.jpeg'
+  EMV:{KIP:'00020101021115302031041800520446MCH1950563C2D638570016A00526628466257701082771041802030020314mch1950563C2D65204569153034185802LA5922ANOUSONE LINTHAVONG MR6002XA6212020893344940630400DC'},  // ຂໍ້ມູນໃນ QR ຮ້ານ OnePay (ຖອດຈາກ My QR) ໃຊ້ສ້າງ QR ທີ່ມີຍອດ. ປ່ອຍວ່າງ = ໃຊ້ຮູບ QR ເດີມ
+  ACCT:{KIP:'ເລກບັນຊີ KIP: ໃສ່ເລກບັນຊີຂອງທ່ານ'},
   WA:'8562093344940'
 };
 const CATS=['ສິນຄ້າທັງໝົດ','ສະຕ໊ອກໃໝ່','ເສື້ອ','ເສື້ອແຂນຍາວ','ໂສ້ງ/ກະໂປງ','ເກີບ','ຖົງຕີນ','ໝວກ','ກະເປົາ','ເຄື່ອງປະດັບ','ໂມງ','ໂມງເພື່ອສຸຂະພາບ','ສາຍ WHOOP','ສາຍ Google Fitbit','ສິນຄ້າແບນຂອງແທ້','ອື່ນໆ'];
@@ -1326,9 +1322,12 @@ let P=[ // ຂໍ້ມູນຕົວຢ່າງ. ໃສ່ຮູບແຍກ�
  {id:8,name:'ໂສ້ງຂາຍາວ Wide',price:379,sale:null,cat:'ໂສ້ງ/ກະໂປງ',emoji:'👖',colors:['ເທົາ','ດຳ'],sizes:['S','M','L']}
 ];
 let pReady=!CFG.SB_URL; /* false = ຍັງບໍ່ໄດ້ຂໍ້ມູນສິນຄ້າຈິງຈາກລະບົບ */
+P.forEach(p=>{p.price=Math.round(p.price*CFG.RATE);if(p.sale)p.sale=Math.round(p.sale*CFG.RATE)}); /* ສິນຄ້າຕົວຢ່າງ ແປງເປັນກີບ */
 const $=id=>document.getElementById(id);
 let cat=CATS[0],cart=(()=>{try{const a=JSON.parse(localStorage.getItem('jh_cart')||'[]');return Array.isArray(a)?a.filter(l=>l&&l.qty>0):[]}catch(e){return[]}})(),cur='KIP',carrier=CFG.CARRIERS[0],sel={};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
+const K=n=>fmt(n)+' KIP';
+const orderKip=o=>{const k=+o.rate===1||(o.items||[]).some(i=>i&&i.u==='K');return k?(+o.total||0):(+o.total||0)*(+o.rate||CFG.RATE)};
 const eff=p=>p.sale||p.price;
 const pctOff=p=>{const v=Math.round((1-p.sale/p.price)*100);return v>0&&v<100?v:0};
 const sb=(path,opt={})=>fetch(CFG.SB_URL+path,{...opt,headers:{apikey:CFG.SB_KEY,...(CFG.SB_KEY.startsWith('eyJ')?{Authorization:'Bearer '+CFG.SB_KEY}:{}),'Content-Type':'application/json',...(opt.headers||{})}});
@@ -1348,7 +1347,7 @@ const hay=p=>norm([p.name,p.cat,...(p.colors||[])].join(' '));
 function card(p){
  const c=p.colors[0],has=imgFor(p,c),out=stockOf(p)<=0;
  return `<article class="card" ${out?'style="opacity:.65"':''}><div class="ph" style="${bgFor(p,c)}" onclick="openProd(${p.id})">${has?'':p.emoji||'✱'}${out?'<span class="badge">ໝົດ</span>':p.sale?'<span class="badge s">'+(pctOff(p)?'🔥 -'+pctOff(p)+'%':'ຫຼຸດລາຄາ')+'</span>':p.isNew?'<span class="badge">ໃໝ່</span>':''}</div>
- <div class="info"><b>${p.name}</b>${p.colors.length>1?`<div class="dots">${p.colors.map(k=>`<i class="dot" title="${k}" style="${bgFor(p,k)}${VAR(p)&&cStock(p,k)<=0?';opacity:.35':''}"></i>`).join('')}</div>`:''}<span class="price">฿${fmt(eff(p))}${p.sale?`<span class="old">฿${fmt(p.price)}</span>`:''}</span><span class="kip">≈ ${fmt(eff(p)*CFG.RATE)} KIP</span>
+ <div class="info"><b>${p.name}</b>${p.colors.length>1?`<div class="dots">${p.colors.map(k=>`<i class="dot" title="${k}" style="${bgFor(p,k)}${VAR(p)&&cStock(p,k)<=0?';opacity:.35':''}"></i>`).join('')}</div>`:''}<span class="price"${p.sale?' style="color:var(--price)"':''}>${K(eff(p))}</span>${p.sale?`<span class="old" style="display:block;margin:0">${K(p.price)}</span>`:''}
  <button class="add" ${out?'disabled style="opacity:.5"':''} onclick="openProd(${p.id})">${out?'ໝົດແລ້ວ':'ເພີ່ມໃສ່ກະຕ່າ'}</button></div></article>`}
 function render(){
  const q=norm($('q').value);
@@ -1357,7 +1356,7 @@ function render(){
  $('grid').innerHTML=list.map(card).join('')||'<p style="grid-column:1/-1;padding:20px 0;color:var(--mute)">ບໍ່ພົບສິນຄ້າທີ່ຕົງກັບຄຳຄົ້ນຫາ. ລອງພິມຊື່ອື່ນ ຫຼື ເລືອກໝວດໝູ່.</p>';
  const s=P.filter(p=>p.sale);$('saleGrid').innerHTML=s.map(card).join('');$('sale').style.display=s.length&&!q?'':'none';
  const sg=$('sug');sg.style.display=q&&list.length?'block':'none';
- sg.innerHTML=list.slice(0,6).map(p=>`<button type="button" onclick="$('sug').style.display='none';openProd(${p.id})"><span class="th" style="${bgFor(p,p.colors[0])}">${imgFor(p,p.colors[0])?'':p.emoji||'✱'}</span><span style="flex:1"><b>${p.name}</b><br><span class="kip">${p.cat}</span></span><span class="price">฿${fmt(eff(p))}</span></button>`).join('');
+ sg.innerHTML=list.slice(0,6).map(p=>`<button type="button" onclick="$('sug').style.display='none';openProd(${p.id})"><span class="th" style="${bgFor(p,p.colors[0])}">${imgFor(p,p.colors[0])?'':p.emoji||'✱'}</span><span style="flex:1"><b>${p.name}</b><br><span class="kip">${p.cat}</span></span><span class="price">${K(eff(p))}</span></button>`).join('');
 }
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('sug').style.display='none'});
 let gal=[];
@@ -1374,7 +1373,7 @@ function openProd(id){
  sel={id,color:c0,size:firstSize(p,c0),qty:1};
  const copts=`<div class="opts">${p.colors.map(c=>`<button class="opt ${c===c0?'on':''}" ${v&&cStock(p,c)<=0?dim:''} onclick="pick('color','${c}',this)"><i class="dot" style="${bgFor(p,c)}"></i>${c}</button>`).join('')}</div>`;
  $('prodBox').innerHTML=`<h3>${p.name}<button class="x" onclick="closeSheets()" aria-label="ປິດ">✕</button></h3><div id="galwrap"></div>
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0"><div><p class="price" style="font-size:22px">฿${fmt(eff(p))} ${p.sale?`<span class="old">฿${fmt(p.price)}</span>`:''}</p><span class="kip">≈ ${fmt(eff(p)*CFG.RATE)} KIP</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0"><div><p class="price" style="font-size:22px">${K(eff(p))} ${p.sale?`<span class="old">${K(p.price)}</span>`:''}</p></div>
  <div class="qty2"><button onclick="qchg(-1)" aria-label="ລົດ">−</button><b id="qv">1</b><button onclick="qchg(1)" aria-label="ເພີ່ມ">+</button></div></div>
  ${p.description?`<p class="kip" style="margin:6px 0;white-space:pre-line">${p.description}</p>`:''}
  <p class="kip" id="stk" style="color:var(--ink);font-weight:700;min-height:1.2em"></p>
@@ -1405,8 +1404,8 @@ function reconcileCart(){const n=cart.length;cart=cart.filter(l=>pOf(l)&&l.qty>0
 const sum=()=>cart.reduce((t,l)=>{const p=pOf(l);return t+(p?eff(p)*l.qty:0)},0);
 function drawCart(){
  const n=cart.reduce((t,l)=>t+(pOf(l)?l.qty:0),0),c=$('cartCount');c.textContent=n;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
- $('cartList').innerHTML=cart.map((l,i)=>{const p=pOf(l);if(!p)return '';return `<div class="line"><div class="ph" style="${bgFor(p,l.color)}">${imgFor(p,l.color)?'':p.emoji||'✱'}</div><div style="flex:1"><b>${p.name}</b><div class="kip">${l.color} · ${l.size}</div><div class="price">฿${fmt(eff(p))}</div></div><div class="qty"><button onclick="qty(${i},-1)">−</button> ${l.qty} <button onclick="qty(${i},1)">+</button></div></div>`}).join('')||'<p style="padding:20px 0;color:var(--mute)">ກະຕ່າຍັງຫວ່າງ. ເລືອກສິນຄ້າທີ່ທ່ານມັກໄດ້ເລີຍ.</p>';
- $('cartTotal').textContent='฿'+fmt(sum());drawPay()}
+ $('cartList').innerHTML=cart.map((l,i)=>{const p=pOf(l);if(!p)return '';return `<div class="line"><div class="ph" style="${bgFor(p,l.color)}">${imgFor(p,l.color)?'':p.emoji||'✱'}</div><div style="flex:1"><b>${p.name}</b><div class="kip">${l.color} · ${l.size}</div><div class="price">${K(eff(p))}</div></div><div class="qty"><button onclick="qty(${i},-1)">−</button> ${l.qty} <button onclick="qty(${i},1)">+</button></div></div>`}).join('')||'<p style="padding:20px 0;color:var(--mute)">ກະຕ່າຍັງຫວ່າງ. ເລືອກສິນຄ້າທີ່ທ່ານມັກໄດ້ເລີຍ.</p>';
+ $('cartTotal').textContent=K(sum());drawPay()}
 function qty(i,d){const l=cart[i],p=l&&pOf(l);if(!p){if(l)cart.splice(i,1);saveCart();return}const v=VAR(p),lim=vq(p,l.color,l.size);if(d>0&&cart.filter(x=>x.id===l.id&&(!v||(x.color===l.color&&x.size===l.size))).reduce((t,x)=>t+x.qty,0)>=lim){toast(`ເຫຼືອ ${lim} ຊິ້ນເທົ່ານັ້ນ`);return}l.qty+=d;if(l.qty<1)cart.splice(i,1);saveCart()}
 let coupon=null;
 const eligible=()=>cart.reduce((t,l)=>{const p=P.find(x=>x.id===l.id);return t+(p&&!p.sale?p.price*l.qty:0)},0);
@@ -1417,6 +1416,7 @@ async function applyCoupon(){
  if(!CFG.SB_URL){$('cpMsg').textContent='ຍັງບໍ່ເຊື່ອມຕໍ່ລະບົບ';return}
  let d=null;try{d=await (await sb('/rest/v1/rpc/check_coupon',{method:'POST',body:JSON.stringify({p_code:c})})).json()}catch(e){}
  if(!d||!d.code){coupon=null;$('cpMsg').textContent='ໂຄ້ດບໍ່ຖືກ ຫຼື ໝົດອາຍຸແລ້ວ';drawPay();return}
+ if(d.type==='fixed'&&priceUnit!=='KIP')d={...d,value:Math.round(+d.value*CFG.RATE)};
  coupon=d;drawPay()}
 /* ===== QR ມີຍອດເງິນ (Dynamic QR): ເອົາຂໍ້ມູນ QR ຮ້ານ OnePay ມາໃສ່ຍອດຕາມກະຕ່າ ແລ້ວຄິດ CRC ໃໝ່ (ມາດຕະຖານ EMV / LAO QR) ===== */
 const CUR_CODE={KIP:'418',THB:'764'};let qrStatic=false;
@@ -1430,7 +1430,7 @@ function qrDataUri(text){const q=qrcode(0,'M');q.addData(text);q.make();const n=
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+m},${r+m}h1v1h-1z`;
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+2*m} ${n+2*m}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`)}
 function toggleQr(){qrStatic=!qrStatic;drawPay()}
-function payAmt(){const t=finalTotal();return cur==='KIP'?String(Math.round(t*CFG.RATE)):t.toFixed(2)}
+function payAmt(){return String(Math.round(finalTotal()))}
 function drawQR(t){const k=cur,q=CFG.QR[k],p=CFG.EMV[k],box=$('qr'),note=$('qrNote'),can=p&&typeof qrcode!=='undefined';
  let dyn=null,img=q;
  if(can&&t>0&&!qrStatic){try{const s=emvWithAmount(p,k,payAmt());if(s)dyn=qrDataUri(s)}catch(err){}}
@@ -1438,14 +1438,13 @@ function drawQR(t){const k=cur,q=CFG.QR[k],p=CFG.EMV[k],box=$('qr'),note=$('qrNo
  if(!dyn&&!img){box.className='qr';box.innerHTML='ໃສ່ຮູບ QR ຮ້ານ<br>(ແກ້ໃນ CONFIG)';note.innerHTML='';return}
  box.className='qr has';box.innerHTML=`<img src="${dyn||img}" alt="QR">`;
  const lnk=(f,txt)=>`<br><a href="#" onclick="${f}();return false" style="color:inherit;text-decoration:underline">${txt}</a>`;
- note.innerHTML=dyn?`QR ນີ້ໃສ່ຍອດ ${fmt(k==='KIP'?t*CFG.RATE:t)} ${k==='KIP'?'KIP':'BAHT'} ໃຫ້ແລ້ວ · ກວດຍອດໃນແອັບກ່ອນໂອນ`+lnk('toggleQr','ສະແກນບໍ່ໄດ້? ໃຊ້ QR ແບບເດີມ')
+ note.innerHTML=dyn?`QR ນີ້ໃສ່ຍອດ ${fmt(t)} KIP ໃຫ້ແລ້ວ · ກວດຍອດໃນແອັບກ່ອນໂອນ`+lnk('toggleQr','ສະແກນບໍ່ໄດ້? ໃຊ້ QR ແບບເດີມ')
   :`ສະແກນ QR ແລ້ວໃສ່ຍອດຕາມຍອດຊຳລະດ້ານລຸ່ມ`+(can&&t>0&&qrStatic?lnk('toggleQr','ກັບໄປໃຊ້ QR ທີ່ມີຍອດ'):'')}
 function drawPay(){const t=finalTotal(),dsc=discount();
- $('sumBox').innerHTML=`ລວມສິນຄ້າ ฿${fmt(sum())}`+(dsc?` · ສ່ວນຫຼຸດ −฿${fmt(dsc)}`:'');
- if(coupon)$('cpMsg').textContent=dsc>0?`ໃຊ້ໂຄ້ດ ${coupon.code} ແລ້ວ ✓ ຫຼຸດ ฿${fmt(dsc)} (ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ)`:'ໂຄ້ດນີ້ໃຊ້ໄດ້ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ ແຕ່ໃນກະຕ່າບໍ່ມີສິນຄ້າທີ່ເຂົ້າເງື່ອນໄຂ';
-$('payTotal').textContent=cur==='KIP'?fmt(t*CFG.RATE)+' KIP':'฿'+fmt(t)+' BAHT';
+ $('sumBox').innerHTML=`ລວມສິນຄ້າ ${K(sum())}`+(dsc?` · ສ່ວນຫຼຸດ −${K(dsc)}`:'');
+ if(coupon)$('cpMsg').textContent=dsc>0?`ໃຊ້ໂຄ້ດ ${coupon.code} ແລ້ວ ✓ ຫຼຸດ ${K(dsc)} (ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ)`:'ໂຄ້ດນີ້ໃຊ້ໄດ້ສະເພາະສິນຄ້າທີ່ບໍ່ໄດ້ຫຼຸດລາຄາ ແຕ່ໃນກະຕ່າບໍ່ມີສິນຄ້າທີ່ເຂົ້າເງື່ອນໄຂ';
+$('payTotal').textContent=K(t);
  drawQR(t);$('acct').textContent=CFG.ACCT[cur]}
-function setCur(el){cur=el.dataset.cur;[...el.parentNode.children].forEach(c=>c.classList.toggle('on',c===el));drawPay()}
 function drawCarriers(){$('carriers').innerHTML=CFG.CARRIERS.map((c,i)=>`<button class="opt ${i?'':'on'}" onclick="carrier='${c}';[...this.parentNode.children].forEach(b=>b.classList.toggle('on',b===this))">${c}</button>`).join('');}
 drawCarriers();
 async function submitOrder(){
@@ -1456,7 +1455,7 @@ async function submitOrder(){
  if(!name||!phone||!addr)return toast('ກະລຸນາໃສ່ຂໍ້ມູນໃຫ້ຄົບ');
  if(!slip)return toast('ຕ້ອງແນບສະລິບກ່ອນສົ່ງອໍເດີ');
  const genCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(6));return 'JH-'+[...b].map(x=>a[x%32]).join('')};
- const order={code:genCode(),name,phone,address:addr,carrier,currency:cur,rate:CFG.RATE,total:finalTotal(),coupon_code:coupon&&discount()>0?coupon.code:null,discount:discount(),status:'pending',items:cart.map(l=>({...l,name:pOf(l).name})),created_at:new Date().toISOString()};
+ const order={code:genCode(),name,phone,address:addr,carrier,currency:'KIP',rate:1,total:finalTotal(),coupon_code:coupon&&discount()>0?coupon.code:null,discount:discount(),status:'pending',items:cart.map(l=>({...l,name:pOf(l).name,u:'K'})),created_at:new Date().toISOString()};
  try{
   if(CFG.SB_URL){
    const path=`${Date.now()}-${slip.name}`;
@@ -1474,27 +1473,33 @@ async function loadOrders(){
  try{list=CFG.SB_URL?await (await sb('/rest/v1/rpc/my_orders',{method:'POST',body:JSON.stringify({p_phone:ph})})).json():JSON.parse(localStorage.getItem('jh_orders')||'[]').filter(o=>o.phone===ph||(o.code&&o.code.toUpperCase()===ph.toUpperCase())).reverse()}catch(e){}
  $('orderList').innerHTML=list.map(o=>{const i=Math.max(0,STEPS.findIndex(s=>s[0]===o.status));
  const items=(o.items||[]).map(x=>`${x.name} (${x.color}/${x.size}) ×${x.qty}`).join('<br>');
- return `<div class="line" style="display:block"><b>${o.code?o.code+' · ':''}${new Date(o.created_at).toLocaleDateString('lo-LA')}</b><span class="price" style="float:right">฿${fmt(o.total)}</span>
+ return `<div class="line" style="display:block"><b>${o.code?o.code+' · ':''}${new Date(o.created_at).toLocaleDateString('lo-LA')}</b><span class="price" style="float:right">${K(orderKip(o))}</span>
  <div class="track">${STEPS.map((s,j)=>`<div class="${j<=i?'on':''}">${s[1]}</div>`).join('')}</div>
  <div class="kip" style="margin:4px 0">${items}${o.carrier?`<br>ຂົນສົ່ງ: ${o.carrier}`:''}</div>
  ${o.status==='done'?'<div class="kip">ອໍເດີທີ່ສຳເລັດແລ້ວຈະຫາຍຈາກໜ້ານີ້ຫຼັງ 7 ວັນ ແນະນຳບັນທຶກບິນໄວ້</div>':''}
  ${o.bill_url?`<label>ບິນຂອງທ່ານ</label><a href="${o.bill_url}" target="_blank" rel="noopener"><img src="${o.bill_url}" alt="ບິນ" loading="lazy" style="width:100%;border-radius:12px;display:block;background:#fff"></a><div class="kip" style="margin-top:4px">ແຕະຮູບເພື່ອເປີດເຕັມຈໍ ແລະ ບັນທຶກ</div>`:'<div class="kip">ຍັງບໍ່ມີບິນ: ຮ້ານຈະອັບໂຫຼດບິນໃຫ້ເມື່ອຢືນຢັນອໍເດີ</div>'}</div>`}).join('')||'<p style="color:var(--mute)">ບໍ່ພົບອໍເດີຂອງເບີນີ້</p>'}
 function openSheet(n){closeSheets();$('s-'+n).classList.add('open');if(n==='checkout')drawPay()}
 function closeSheets(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('open'))}
-function conv(){$('cvo').value=fmt((+$('cv').value||0)*CFG.RATE)+' KIP'}
-$('rt').textContent=CFG.RATE;
 const sbR=(path,ms)=>{if(typeof AbortController==='undefined')return sb(path);const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||12000);return sb(path,{signal:c.signal}).then(r=>{clearTimeout(t);return r},e=>{clearTimeout(t);throw e})};
-if(CFG.SB_URL)sbR('/rest/v1/settings?key=eq.shop').then(r=>r.json()).then(d=>{const v=d[0]&&d[0].value;if(!v)return;
- if(v.rate)CFG.RATE=+v.rate;if(v.cats&&v.cats.length)CATS.splice(2,CATS.length,...v.cats);if(v.carriers&&v.carriers.length){CFG.CARRIERS=v.carriers;carrier=v.carriers[0];drawCarriers()}
- CFG.QR={KIP:v.kip_qr||'',THB:v.thb_qr||''};if(v.kip_emv&&emvOk(v.kip_emv))CFG.EMV.KIP=v.kip_emv;if(v.thb_emv&&emvOk(v.thb_emv))CFG.EMV.THB=v.thb_emv;CFG.ACCT={KIP:v.kip_account||CFG.ACCT.KIP,THB:v.thb_account||CFG.ACCT.THB};
- $('rt').textContent=CFG.RATE;render();drawCart()}).catch(()=>{});
+let priceUnit='BAHT',unitKnown=!CFG.SB_URL,RAW=null,stTry=0;
+function applySettings(v){
+ priceUnit=v&&v.price_unit==='KIP'?'KIP':'BAHT';unitKnown=true;
+ if(v){if(v.rate)CFG.RATE=+v.rate;if(v.cats&&v.cats.length)CATS.splice(2,CATS.length,...v.cats);if(v.carriers&&v.carriers.length){CFG.CARRIERS=v.carriers;carrier=v.carriers[0];drawCarriers()}
+  CFG.QR={KIP:v.kip_qr||''};if(v.kip_emv&&emvOk(v.kip_emv))CFG.EMV.KIP=v.kip_emv;CFG.ACCT={KIP:v.kip_account||CFG.ACCT.KIP}}
+ render();drawCart();buildP()}
+function loadSettings(){if(!CFG.SB_URL)return;
+ sbR('/rest/v1/settings?key=eq.shop').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>applySettings(Array.isArray(d)&&d[0]&&d[0].value||null)).catch(()=>{if(stTry++<2)setTimeout(loadSettings,3000)})}
+loadSettings();
 const splashT0=Date.now();let splashHid=false;
 function splashDone(){if(splashHid)return;splashHid=true;setTimeout(()=>{const x=$('splash');if(x)x.classList.add('off')},Math.max(0,900-(Date.now()-splashT0)))}
 let lpTry=0;
+const toK=v=>v==null||v===''?null:Math.round(priceUnit==='KIP'?+v:+v*CFG.RATE);
+function buildP(){if(!RAW||!unitKnown)return;
+ P=RAW.map(p=>({...p,price:toK(p.price),sale:toK(p.sale_price),isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));
+ pReady=true;reconcileCart();render();drawCart();splashDone()}
 function loadProducts(){if(!CFG.SB_URL){splashDone();return}
  sbR('/rest/v1/products?visible=eq.true&order=id.desc').then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(d=>{if(!Array.isArray(d))throw new Error('bad data');
-  if(d.length){P=d.map(p=>({...p,sale:p.sale_price,isNew:p.is_new,cat:p.category,colors:p.colors&&p.colors.length?p.colors:['-'],sizes:p.sizes&&p.sizes.length?p.sizes:['Free'],colorImages:p.color_images||{}}));
-   pReady=true;reconcileCart();render();drawCart()}splashDone()}).catch(()=>{splashDone();if(lpTry++<2)setTimeout(loadProducts,3000)})}
+  if(d.length){RAW=d;buildP()}else splashDone()}).catch(()=>{splashDone();if(lpTry++<2)setTimeout(loadProducts,3000)})}
 loadProducts();
 const h=$('house');addEventListener('pointermove',e=>{if(innerWidth<760)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*10;h.style.transform=`rotate(${x/3}deg) translate(${x}px,${y}px)`});
 render();drawCart();
